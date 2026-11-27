@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BhaskaraApp01.MainPage"
+             BackgroundColor="#2b51cc">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="8">
+
+            <!-- cabeçalho, imagem do Bhaskara com o título -->
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="10">
+                <Image Source="bhaskara_icon.png" HeightRequest="50" WidthRequest="50"/>
+                <Label Text="Fórmula de Bhaskara"
+                       FontSize="Large" FontAttributes="Bold"
+                       TextColor="White" VerticalTextAlignment="Center"/>
+            </HorizontalStackLayout>
+
+            <!-- foto da fórmula -->
+            <Image Source="bhaskaraf.png" Aspect="AspectFit"
+                   HeightRequest="70" Margin="0,10,0,15"/>
+
+            <Label Text="Equação: a.x² + b.x + c = 0"
+                   FontSize="Medium" TextColor="White"
+                   HorizontalTextAlignment="Center" Margin="0,0,0,10"/>
+
+            <!-- entrada da bomba -->
+            <!-- Sem Keyboard="Numeric" para permitir digitar o sinal de menos (-) -->
+            <Label Text="Coeficiente A (quadrático):" FontSize="Medium" TextColor="White"/>
+            <Entry x:Name="txA" WidthRequest="130" HorizontalOptions="Start"
+                   MaxLength="10" Placeholder="1"/>
+
+            <Label Text="Coeficiente B (linear):" FontSize="Medium" TextColor="White"/>
+            <Entry x:Name="txB" WidthRequest="130" HorizontalOptions="Start"
+                   MaxLength="10" Placeholder="-5"/>
+
+            <Label Text="Coeficiente C (constante):" FontSize="Medium" TextColor="White"/>
+            <Entry x:Name="txC" WidthRequest="130" HorizontalOptions="Start"
+                   MaxLength="10" Placeholder="6"/>
+
+            <!-- o botão -->
+            <Button x:Name="btCalcular" Text="Calcular Raízes"
+                    WidthRequest="220" HorizontalOptions="Center"
+                    Margin="0,20,0,10"
+                    Clicked="btCalcular_Clicked"/>
+
+            <!-- saídas -->
+            <Label Text="Resultado:" FontSize="Medium" FontAttributes="Bold"
+                   TextColor="White"/>
+
+            <Label x:Name="lbDelta" Text="Delta: -"
+                   FontSize="Medium" TextColor="White"/>
+
+            <Label x:Name="lbRaizes" Text="-"
+                   FontSize="Large" FontAttributes="Bold"
+                   TextColor="Yellow"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
